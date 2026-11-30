@@ -25,7 +25,7 @@ pub fn signing_key_from_hex(hex_str: &str) -> Result<SigningKey> {
 /// Ethereum 0x-prefixed address derived from the signer's public key.
 pub fn address_from_signing_key(sk: &SigningKey) -> String {
     let vk = sk.verifying_key();
-    let encoded = vk.to_encoded_point(false); // uncompressed: 0x04 || X || Y
+    let encoded = vk.to_sec1_point(false); // uncompressed: 0x04 || X || Y
     let pub_xy = &encoded.as_bytes()[1..];
     let hash = Keccak256::digest(pub_xy);
     format!("0x{}", hex::encode(&hash[12..]))
@@ -67,7 +67,7 @@ pub fn recover_address(message: &str, signature_hex: &str) -> Result<String> {
 
     let vk = VerifyingKey::recover_from_prehash(&digest, &sig, rec_id)
         .context("could not recover signer key from signature")?;
-    let encoded = vk.to_encoded_point(false);
+    let encoded = vk.to_sec1_point(false);
     let hash = Keccak256::digest(&encoded.as_bytes()[1..]);
     Ok(format!("0x{}", hex::encode(&hash[12..])))
 }
