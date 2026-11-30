@@ -74,7 +74,7 @@ pub fn run() -> Result<()> {
 fn scrub_config_file(path: &Path) -> Result<bool> {
     let raw =
         std::fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?;
-    let Ok(mut root) = raw.parse::<toml::Value>() else {
+    let Ok(mut root) = toml::from_str::<toml::Value>(&raw) else {
         // A config we cannot parse may still embed a key; the only way to
         // guarantee no plaintext key survives is to remove it. config::load
         // would have rejected it anyway.
@@ -147,7 +147,7 @@ fn purge_stale_backups(dir: &Path) -> Result<bool> {
         let backup = entry.path();
         let raw = std::fs::read_to_string(&backup)
             .with_context(|| format!("reading {}", backup.display()))?;
-        match raw.parse::<toml::Value>() {
+        match toml::from_str::<toml::Value>(&raw) {
             Ok(mut root) => {
                 let removed = strip_secret_fields(&mut root);
                 if removed.is_empty() {
