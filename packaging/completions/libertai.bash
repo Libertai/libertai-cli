@@ -289,7 +289,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__aider)
-            opts="-h -V --model --help --version [ARGS]..."
+            opts="-h -V --model --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -307,7 +307,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__ask)
-            opts="-h -V --model --image --help --version <PROMPT>..."
+            opts="-h -V --model --image --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -351,7 +351,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__claude)
-            opts="-h -V --model --opus --sonnet --fable --haiku --help --version [ARGS]..."
+            opts="-h -V --model --opus --sonnet --fable --haiku --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -385,7 +385,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__claw)
-            opts="-h -V --model --help --version [ARGS]..."
+            opts="-h -V --model --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -403,7 +403,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__code)
-            opts="-p -h -V --model --provider --plan --mode --resume --continue --list-sessions --all --json --sandbox --dangerously-skip-permissions --print --bg --name --agent --team --teammate --acp --help --version [ARGS]..."
+            opts="-p -h -V --model --provider --plan --mode --resume --continue --list-sessions --all --json --sandbox --dangerously-skip-permissions --print --bg --name --agent --team --teammate --acp --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -575,7 +575,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__config__subcmd__set)
-            opts="-h -V --help --version <KEY> <VALUE>"
+            opts="-h -V --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -603,7 +603,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__config__subcmd__unset)
-            opts="-h -V --help --version <KEY>"
+            opts="-h -V --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -617,7 +617,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__fetch)
-            opts="-h -V --json --help --version <URL>"
+            opts="-h -V --json --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1121,7 +1121,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__hermes)
-            opts="-h -V --model --help --version [ARGS]..."
+            opts="-h -V --model --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1139,7 +1139,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__image)
-            opts="-n -o -f -h -V --model --size --n --out --force --help --version <PROMPT>..."
+            opts="-n -o -f -h -V --model --size --n --out --force --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1191,7 +1191,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__keys__subcmd__create)
-            opts="-h -V --limit --help --version <NAME>"
+            opts="-h -V --limit --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1209,7 +1209,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__keys__subcmd__delete)
-            opts="-h -V --help --version <ID>"
+            opts="-h -V --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1377,7 +1377,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__opencode)
-            opts="-h -V --model --help --version [ARGS]..."
+            opts="-h -V --model --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1395,7 +1395,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__run)
-            opts="-h -V --model --help --version <ARGV>..."
+            opts="-h -V --model --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1413,7 +1413,7 @@ _libertai() {
             return 0
             ;;
         libertai__subcmd__search)
-            opts="-h -V --engines --max-results --type --json --help --version <QUERY>..."
+            opts="-h -V --engines --max-results --type --json --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
