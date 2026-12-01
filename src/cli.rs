@@ -223,27 +223,27 @@ pub enum Command {
         /// has no sandbox mode, so this only prints a warning.
         #[arg(long)]
         sandbox: bool,
-        /// Bypass ALL tool approvals: run bash, edits, and every other
-        /// mutating tool without prompting — like Codex's
+        /// Approve every tool call that would otherwise ask, including
+        /// those a `permission` rule sets to `"ask"` — like Codex's
         /// `--ask-for-approval never` / Claude Code's
         /// `--dangerously-skip-permissions`. DANGEROUS: the model can run
-        /// arbitrary commands and rewrite files with no gate. Pair with
-        /// `--sandbox=strict` (Linux) or only use against a repo
-        /// you control. Refused in `--print`/`--bg` and by background
-        /// teammates unless you have first accepted the risk in an
-        /// interactive session (a consent sentinel is written then).
-        /// Also honours the `LIBERTAI_DANGEROUSLY_SKIP_PERMISSIONS` env var.
+        /// arbitrary commands and rewrite files with no gate; only use it
+        /// against a repo you control. Applies to `--print` too. Also
+        /// honours the `LIBERTAI_DANGEROUSLY_SKIP_PERMISSIONS` env var.
         #[arg(long, env = "LIBERTAI_DANGEROUSLY_SKIP_PERMISSIONS")]
         dangerously_skip_permissions: bool,
         /// Print mode (like `claude -p`): run a single agent turn
         /// headlessly and exit — no TUI, no interactive prompts. The
         /// assistant's text streams to stdout; turn/tool noise goes to
-        /// stderr. Tool calls not already covered by an allow rule are
-        /// auto-denied instead of prompting, so scripts never hang.
-        /// The prompt comes from the trailing args, piped stdin, or
+        /// stderr. A tool call that would ask for approval is rejected
+        /// instead, so scripts never hang. By default most tools,
+        /// `bash`, `edit` and `write` included, run without asking:
+        /// set `"permission"` in `opencode.json` (project, or the
+        /// engine's global config dir) to `"ask"` or `"deny"` to restrict
+        /// them. The prompt comes from the trailing args, piped stdin, or
         /// both (stdin becomes context above the args prompt). Composes
-        /// with `--resume` / `--continue` to run one more headless turn
-        /// against a saved session.
+        /// with `--continue` to run one more headless turn against the
+        /// latest session.
         #[arg(long, short = 'p', conflicts_with = "list_sessions")]
         print: bool,
         /// Start the session in the background: spawn a detached
@@ -288,8 +288,8 @@ pub enum Command {
         )]
         acp: bool,
         /// Initial prompt. When given, runs a single one-shot turn and
-        /// exits (tool approvals still prompt on the terminal unless
-        /// `--print` is also set). Without a prompt and without
+        /// exits, the same as `--print` (a tool call that would ask for
+        /// approval is rejected). Without a prompt and without
         /// `--print`, starts the interactive REPL.
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         args: Vec<String>,
