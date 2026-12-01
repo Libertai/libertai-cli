@@ -58,6 +58,9 @@ struct LcodeCli {
     /// (Zed, JetBrains). See `libertai code --help` and the README.
     #[arg(long, conflicts_with_all = ["print", "list_sessions", "plan", "resume", "continue_recent"])]
     acp: bool,
+    /// Initial prompt (one-shot turn); none starts the interactive REPL.
+    /// `migrate [--dry-run|--copy|--fresh|--force]` instead moves sessions
+    /// out of the directories shared with OpenCode.
     #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
     args: Vec<String>,
 }

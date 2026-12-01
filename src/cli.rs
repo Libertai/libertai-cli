@@ -291,6 +291,10 @@ pub enum Command {
         /// exits, the same as `--print` (a tool call that would ask for
         /// approval is rejected). Without a prompt and without
         /// `--print`, starts the interactive REPL.
+        ///
+        /// `migrate [--dry-run|--copy|--fresh|--force]` instead moves
+        /// sessions out of the directories shared with OpenCode into the
+        /// engine's own (`libertai code migrate --help`).
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         args: Vec<String>,
     },

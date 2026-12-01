@@ -95,6 +95,11 @@ zeroize = { version = "1", features = ["derive"] }
 # in-process (the old pi-based engine was removed with the alforria
 # cutover; see ALFORRIA-MIGRATION-PLAN.md).
 alforria = { git = "https://github.com/alforria-ai/alforria.git", tag = "v0.4.7" }
+# Same tag as `alforria`: the paths `libertai code` checks before launching
+# must be the ones the engine resolves.
+alforria-core = { git = "https://github.com/alforria-ai/alforria.git", tag = "v0.4.7" }
+# Read-only probe of the shared opencode database; alforria pins the version.
+rusqlite = "0.41"
 # Markdown → ANSI rendering for `libertai chat` / `ask` streaming output.
 rich_rust = { version = "0.2", features = ["full"] }
 # Terminal width probe for chat markdown rendering.
