@@ -2354,6 +2354,7 @@ name = "libertai-cli"
 version = "0.6.3"
 dependencies = [
  "alforria",
+ "alforria-core",
  "anyhow",
  "assert_cmd",
  "async-trait",
@@ -2383,6 +2384,7 @@ dependencies = [
  "regex",
  "reqwest",
  "rich_rust",
+ "rusqlite",
  "rustyline",
  "serde",
  "serde_json",

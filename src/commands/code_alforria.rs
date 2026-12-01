@@ -16,8 +16,19 @@
 //! Flags with no alforria equivalent emit a warning and are dropped:
 //! `--resume <path>`, `--sandbox`, `--plan`, `--bg`,
 //! `--name`, `--team`, `--teammate`.
+//!
+//! `migrate [--dry-run|--copy|--fresh|--force]` → `alforria migrate`.
+
+use std::path::Path;
+
+use alforria::cmd::migrate::{DataMode, Options};
+use alforria_core::paths::{APP_DIR, LEGACY_DIR};
+use alforria_core::GlobalPaths;
 
 pub fn run(args: CodeArgs) -> i32 {
+    if !is_migrate(&args.args) {
+        start_own_store_if_opencode_v2_owns_the_shared_one();
+    }
     let argv = match build_argv(&args) {
         Ok(argv) => argv,
         Err(message) => {
@@ -59,7 +70,70 @@ pub struct CodeArgs {
     pub args: Vec<String>,
 }
 
+/// `libertai code migrate [flags]`. Only flags may follow, so a one-shot
+/// prompt that merely starts with the word ("migrate the db to …") still
+/// runs as a prompt.
+fn is_migrate(args: &[String]) -> bool {
+    args.split_first()
+        .is_some_and(|(first, rest)| first == "migrate" && rest.iter().all(|a| a.starts_with('-')))
+}
+
+/// alforria uses the shared `opencode` directories until its own exist, and
+/// refuses a database opencode v2 has migrated, which would leave
+/// `libertai code` unable to start (its error points at an `alforria`
+/// binary libertai users don't have). In that case start alforria's own
+/// store the way `alforria migrate` does: fresh, saved logins carried over,
+/// opencode's data untouched. Writes to stderr only: stdout may be ACP.
+fn start_own_store_if_opencode_v2_owns_the_shared_one() {
+    let Some(home) = dirs::home_dir() else {
+        return;
+    };
+    let legacy = GlobalPaths::named(home.clone(), LEGACY_DIR);
+    let own = GlobalPaths::named(home, APP_DIR);
+    if own.data.exists() || !migrated_by_opencode_v2(&legacy.data.join("opencode.db")) {
+        return;
+    }
+    let options = Options {
+        data: DataMode::Fresh,
+        dry_run: false,
+        force: false,
+    };
+    match alforria::cmd::migrate::migrate(&legacy, &own, options) {
+        Ok(_) => eprintln!(
+            "Note: OpenCode v2 has taken over {}, so `libertai code` now keeps its sessions in {} \
+             (saved logins carried over). Earlier sessions stay with OpenCode.",
+            legacy.data.display(),
+            own.data.display()
+        ),
+        Err(err) => eprintln!(
+            "Warning: could not create {} ({err}); try `libertai code migrate --fresh`.",
+            own.data.display()
+        ),
+    }
+}
+
+/// Whether the database carries opencode v2's schema, the marker alforria's
+/// storage refuses to open.
+fn migrated_by_opencode_v2(db: &Path) -> bool {
+    if !db.is_file() {
+        return false;
+    }
+    rusqlite::Connection::open_with_flags(db, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .and_then(|conn| {
+            conn.query_row(
+                "SELECT EXISTS(SELECT 1 FROM sqlite_master \
+                 WHERE type = 'table' AND name = 'session_v2')",
+                [],
+                |row| row.get::<_, bool>(0),
+            )
+        })
+        .unwrap_or(false)
+}
+
 fn build_argv(code: &CodeArgs) -> Result<Vec<String>, String> {
+    if is_migrate(&code.args) {
+        return Ok(code.args.clone());
+    }
     let mut warnings = Vec::new();
 
     if code.acp {
@@ -289,6 +363,31 @@ mod tests {
         code.team = Some("alpha".into());
         let argv = build_argv(&code).unwrap();
         assert!(argv.is_empty());
+    }
+
+    #[test]
+    fn migrate_passes_through_with_flags_only() {
+        let mut code = code_args();
+        code.args = vec!["migrate".into(), "--dry-run".into()];
+        assert_eq!(build_argv(&code).unwrap(), vec!["migrate", "--dry-run"]);
+        code.args = vec!["migrate".into()];
+        assert_eq!(build_argv(&code).unwrap(), vec!["migrate"]);
+        code.args = vec!["migrate".into(), "the".into(), "db".into()];
+        assert_eq!(build_argv(&code).unwrap()[0], "run");
+    }
+
+    #[test]
+    fn detects_a_database_opencode_v2_migrated() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = dir.path().join("opencode.db");
+        assert!(!migrated_by_opencode_v2(&db));
+        let conn = rusqlite::Connection::open(&db).unwrap();
+        conn.execute_batch("CREATE TABLE session (id TEXT)")
+            .unwrap();
+        assert!(!migrated_by_opencode_v2(&db));
+        conn.execute_batch("CREATE TABLE session_v2 (id TEXT)")
+            .unwrap();
+        assert!(migrated_by_opencode_v2(&db));
     }
 
     #[test]
