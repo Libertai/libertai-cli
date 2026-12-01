@@ -2351,7 +2351,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "libertai-cli"
-version = "0.6.3"
+version = "0.6.4"
 dependencies = [
  "alforria",
  "alforria-core",
