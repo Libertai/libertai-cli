@@ -88,7 +88,7 @@ tiny_http = "0.12"
 # Renders the browser sign-in URL as a terminal QR code so a phone (or another
 # device) can scan it — the remote-browser login path. Pure Rust, no heavy
 # transitive deps; default features only (the optional `image`/SVG output is off).
-qrcode = { version = "0.14", default-features = false }
+qrcode = { version = "0.15", default-features = false }
 zeroize = { version = "1", features = ["derive"] }
 
 # `libertai code` engine — alforria, our Rust port of opencode, linked
