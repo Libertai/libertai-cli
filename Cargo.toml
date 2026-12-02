@@ -114,7 +114,7 @@ ctrlc = "3"
 # NO_COLOR/non-TTY. Chosen over reedline: synchronous (no extra
 # runtime), much smaller dependency tree; pi's own editor is welded to
 # its TUI event loop and is not cleanly reusable here.
-rustyline = "18"
+rustyline = "19"
 # Date formatting for /remember bullets. Pi pulls chrono in transitively
 # but we declare it explicitly so `use chrono::Local` resolves cleanly.
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
