@@ -31,9 +31,9 @@ name = "alforria"
 version = "0.4.8"
 source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
 dependencies = [
- "alforria-core",
- "alforria-llm",
- "alforria-schema",
+ "alforria-core 0.4.8",
+ "alforria-llm 0.4.8",
+ "alforria-schema 0.4.8",
  "alforria-server",
  "alforria-tui",
  "anyhow",
@@ -56,8 +56,58 @@ name = "alforria-core"
 version = "0.4.8"
 source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
 dependencies = [
- "alforria-llm",
- "alforria-schema",
+ "alforria-llm 0.4.8",
+ "alforria-schema 0.4.8",
+ "anyhow",
+ "base64 0.22.1",
+ "chrono",
+ "chrono-tz",
+ "croner",
+ "dirs 6.0.0",
+ "fs4",
+ "futures",
+ "globset",
+ "gray_matter",
+ "grep-matcher",
+ "grep-regex",
+ "grep-searcher",
+ "hex",
+ "ignore",
+ "indexmap",
+ "jsonc-parser",
+ "libc",
+ "notify",
+ "rand 0.8.6",
+ "regex",
+ "reqwest",
+ "rquickjs",
+ "rusqlite",
+ "rust_decimal",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2 0.10.9",
+ "shlex",
+ "similar",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tree-sitter",
+ "tree-sitter-bash",
+ "ulid",
+ "walkdir",
+]
+
+[[package]]
+name = "alforria-core"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
+dependencies = [
+ "alforria-llm 0.4.9",
+ "alforria-schema 0.4.9",
  "anyhow",
  "base64 0.22.1",
  "chrono",
@@ -106,7 +156,26 @@ name = "alforria-llm"
 version = "0.4.8"
 source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
 dependencies = [
- "alforria-schema",
+ "alforria-schema 0.4.8",
+ "eventsource-stream",
+ "futures",
+ "regex",
+ "reqwest",
+ "rust_decimal",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
+name = "alforria-llm"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
+dependencies = [
+ "alforria-schema 0.4.9",
  "eventsource-stream",
  "futures",
  "regex",
@@ -132,13 +201,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "alforria-schema"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "alforria-server"
 version = "0.4.8"
 source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
 dependencies = [
- "alforria-core",
- "alforria-llm",
- "alforria-schema",
+ "alforria-core 0.4.8",
+ "alforria-llm 0.4.8",
+ "alforria-schema 0.4.8",
  "alforria-ui",
  "axum",
  "base64 0.22.1",
@@ -171,7 +251,7 @@ name = "alforria-tui"
 version = "0.4.8"
 source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
 dependencies = [
- "alforria-schema",
+ "alforria-schema 0.4.8",
  "anyhow",
  "async-trait",
  "bytes",
@@ -2361,7 +2441,7 @@ name = "libertai-cli"
 version = "0.6.4"
 dependencies = [
  "alforria",
- "alforria-core",
+ "alforria-core 0.4.9",
  "anyhow",
  "assert_cmd",
  "async-trait",
