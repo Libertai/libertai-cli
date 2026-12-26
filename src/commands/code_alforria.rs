@@ -45,7 +45,10 @@ pub fn run(args: CodeArgs) -> i32 {
     }
     let built: Vec<std::ffi::OsString> = argv.into_iter().map(Into::into).collect();
     let mut ui = alforria::ui::Ui::production();
-    alforria::run(&mut ui, &built)
+    let code = alforria::run(&mut ui, &built);
+    // `alforria::run` leaves the agent's background processes to its caller.
+    alforria_core::process_group::kill_all();
+    code
 }
 
 pub struct CodeArgs {

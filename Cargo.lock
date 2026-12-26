@@ -28,8 +28,8 @@ dependencies = [
 
 [[package]]
 name = "alforria"
-version = "0.4.8"
-source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
 dependencies = [
  "alforria-core",
  "alforria-llm",
@@ -53,8 +53,8 @@ dependencies = [
 
 [[package]]
 name = "alforria-core"
-version = "0.4.8"
-source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
 dependencies = [
  "alforria-llm",
  "alforria-schema",
@@ -103,8 +103,8 @@ dependencies = [
 
 [[package]]
 name = "alforria-llm"
-version = "0.4.8"
-source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
 dependencies = [
  "alforria-schema",
  "eventsource-stream",
@@ -122,8 +122,8 @@ dependencies = [
 
 [[package]]
 name = "alforria-schema"
-version = "0.4.8"
-source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
 dependencies = [
  "chrono",
  "serde",
@@ -133,8 +133,8 @@ dependencies = [
 
 [[package]]
 name = "alforria-server"
-version = "0.4.8"
-source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
 dependencies = [
  "alforria-core",
  "alforria-llm",
@@ -168,8 +168,8 @@ dependencies = [
 
 [[package]]
 name = "alforria-tui"
-version = "0.4.8"
-source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
 dependencies = [
  "alforria-schema",
  "anyhow",
@@ -197,8 +197,8 @@ dependencies = [
 
 [[package]]
 name = "alforria-ui"
-version = "0.4.8"
-source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.8#b0ef2a4f6b76b70000c601c33694548b216e4dc6"
+version = "0.4.9"
+source = "git+https://github.com/alforria-ai/alforria.git?tag=v0.4.9#fc5b37012a51482c3608262bf1d10f1bc7213acd"
 dependencies = [
  "tar",
  "tracing",
