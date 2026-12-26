@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Dependabot ranks a wildcard below a group without patterns, so
+      # `alforria*` alone would lose both crates to `cargo-minor-patch`.
+      alforria:
+        patterns:
+          - "alforria*"
+          - "alforria"
+          - "alforria-core"
       cargo-minor-patch:
         update-types:
           - minor
